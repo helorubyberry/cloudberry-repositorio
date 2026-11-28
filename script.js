@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       preco: 289.90,
       categoria: "Periféricos",
       desc: "Switches mecânicos táteis, keycaps PBT double-shot e cabo USB-C removível.",
-      imagem: "imagens/teclado mecanico 60%.jpg"
+      imagem: "imagens/teclado mecanico 60.jpg"
     },
     {
       id: 107,
@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  let produtos = JSON.parse(localStorage.getItem("cloudberry_ti_produtos_v4")) || PRODUTOS_TI_INICIAIS;
-  let carrinho = JSON.parse(localStorage.getItem("cloudberry_ti_carrinho_v4")) || [];
+  let produtos = JSON.parse(localStorage.getItem("cloudberry_ti_produtos_v5")) || PRODUTOS_TI_INICIAIS;
+  let carrinho = JSON.parse(localStorage.getItem("cloudberry_ti_carrinho_v5")) || [];
   let categoriaAtual = "todos";
   let termoBusca = "";
 
@@ -78,8 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function salvarEstado() {
-    localStorage.setItem("cloudberry_ti_produtos_v4", JSON.stringify(produtos));
-    localStorage.setItem("cloudberry_ti_carrinho_v4", JSON.stringify(carrinho));
+    localStorage.setItem("cloudberry_ti_produtos_v5", JSON.stringify(produtos));
+    localStorage.setItem("cloudberry_ti_carrinho_v5", JSON.stringify(carrinho));
   }
 
   function renderizarProdutos() {

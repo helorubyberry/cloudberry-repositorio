@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Catálogo inicial exclusivo de itens de TI (sincronizado com a pasta imagens/)
   const PRODUTOS_TI_INICIAIS = [
     {
       id: 101,
@@ -8,14 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria: "Redes",
       desc: "4 antenas de alto ganho, suporte WPA3, VLANs e controle de banda QoS.",
       imagem: "imagens/Roteador Wi-Fi 6 Dual-Band Gigabit.jpg"
-    },
-    {
-      id: 102,
-      nome: "Switch Gerenciável MikroTik 16 Portas 25G CRS518",
-      preco: 2490.00,
-      categoria: "Redes",
-      desc: "Switch empresarial L3 de alta densidade com portas SFP28 25G para backbone e datacenter.",
-      imagem: "imagens/SWITCH MIKROTIK 16 portas 25G CRS518-16XS-2XQ-RM.jpg"
     },
     {
       id: 103,
@@ -42,44 +33,25 @@ document.addEventListener("DOMContentLoaded", () => {
       imagem: "imagens/teclado mecanico 60%.jpg"
     },
     {
-      id: 106,
-      nome: "Teclado Compacto 60% Edition",
-      preco: 249.00,
-      categoria: "Periféricos",
-      desc: "Layout minimalista 60% para setup otimizado, alta resposta e iluminação suave.",
-      imagem: "imagens/teclado 60%.jpg"
-    },
-    {
       id: 107,
       nome: "Mousepad Gamer Sailor Moon XL",
       preco: 89.90,
       categoria: "Acessórios",
       desc: "Superfície speed de microfibra com base emborrachada antiderrapante e bordas costuradas.",
       imagem: "imagens/mousepad sailor moon.jpg"
-    },
-    {
-      id: 108,
-      nome: "Mouse Pad Pastel Rosa Minimalista",
-      preco: 59.90,
-      categoria: "Acessórios",
-      desc: "Acabamento suave de alta precisão para sensores ópticos e laser.",
-      imagem: "imagens/mouse pad rosa.jpg"
     }
   ];
 
-  // Chaves novas no localStorage para não conflitar com a versão anterior
-  let produtos = JSON.parse(localStorage.getItem("cloudberry_ti_produtos_v2")) || PRODUTOS_TI_INICIAIS;
-  let carrinho = JSON.parse(localStorage.getItem("cloudberry_ti_carrinho_v2")) || [];
+  let produtos = JSON.parse(localStorage.getItem("cloudberry_ti_produtos_v4")) || PRODUTOS_TI_INICIAIS;
+  let carrinho = JSON.parse(localStorage.getItem("cloudberry_ti_carrinho_v4")) || [];
   let categoriaAtual = "todos";
   let termoBusca = "";
 
-  // Elementos DOM
   const gridProdutos = document.getElementById("grid-produtos");
   const totalProdutosCount = document.getElementById("total-produtos-count");
   const inputBusca = document.getElementById("input-busca");
   const filtrosCategoria = document.getElementById("filtros-categoria");
 
-  // Carrinho DOM
   const drawerCarrinho = document.getElementById("drawer-carrinho");
   const btnAbrirCarrinho = document.getElementById("btn-abrir-carrinho");
   const btnFecharCarrinho = document.getElementById("btn-fechar-carrinho");
@@ -91,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const carrinhoTotal = document.getElementById("carrinho-total");
   const btnFinalizarPedido = document.getElementById("btn-finalizar-pedido");
 
-  // Modais DOM
   const modalProduto = document.getElementById("modal-produto");
   const btnNovoProduto = document.getElementById("btn-novo-produto");
   const btnFecharModalProd = document.getElementById("btn-fechar-modal-prod");
@@ -107,8 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function salvarEstado() {
-    localStorage.setItem("cloudberry_ti_produtos_v2", JSON.stringify(produtos));
-    localStorage.setItem("cloudberry_ti_carrinho_v2", JSON.stringify(carrinho));
+    localStorage.setItem("cloudberry_ti_produtos_v4", JSON.stringify(produtos));
+    localStorage.setItem("cloudberry_ti_carrinho_v4", JSON.stringify(carrinho));
   }
 
   function renderizarProdutos() {

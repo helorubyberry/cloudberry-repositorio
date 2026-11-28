@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudBerry TI // Loja de Hardware & Periféricos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar__container">
+      <div class="brand">
+        <span class="brand__badge">DOCKER // NGINX SSL</span>
+        <h1 class="brand__logo">CloudBerry<span>.TI</span></h1>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="input-busca" placeholder="Buscar SSDs, periféricos, roteadores, cabos...">
+      </div>
+
+      <div class="topbar__actions">
+        <button id="btn-novo-produto" class="btn-pastel-outline" title="Cadastrar item de TI">+ Cadastrar Item</button>
+        <button id="btn-abrir-carrinho" class="btn-pastel-primary">
+          🛍️ Carrinho <span id="carrinho-badge" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Hero -->
+  <section class="hero">
+    <div class="hero__container">
+      <div class="hero__text">
+        <span class="tag-pill">HARDWARE &bull; REDES &bull; PERIFÉRICOS</span>
+        <h2>Tecnologia e Infraestrutura de TI com leveza e precisão.</h2>
+        <p>Monte seu setup, equipe seu homelab ou adquira componentes selecionados com entrega rápida.</p>
+      </div>
+      <div class="hero__stats">
+        <div class="stat-card stat-card--mint">
+          <strong id="total-produtos-count">0</strong>
+          <span>Itens em Estoque</span>
+        </div>
+        <div class="stat-card stat-card--lavender">
+          <strong>SSL/TLS</strong>
+          <span>Loja Segura</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtros de Categoria -->
+  <main class="main-container">
+    <div class="toolbar">
+      <div class="categorias" id="filtros-categoria">
+        <button class="chip active" data-cat="todos">Todos os Itens</button>
+        <button class="chip" data-cat="Hardware">Hardware & Componentes</button>
+        <button class="chip" data-cat="Periféricos">Periféricos & Setup</button>
+        <button class="chip" data-cat="Redes">Redes & Servidores</button>
+        <button class="chip" data-cat="Acessórios">Cabos & Adaptadores</button>
+      </div>
+      <span class="info-frete">✨ Frete Grátis acima de R$ 350,00</span>
+    </div>
+
+    <!-- Grid de Produtos -->
+    <section id="grid-produtos" class="grid-produtos">
+      <!-- Renderizado via JS -->
+    </section>
+  </main>
+
+  <!-- Drawer Lateral do Carrinho -->
+  <aside id="drawer-carrinho" class="drawer" hidden>
+    <div class="drawer__overlay" id="overlay-carrinho"></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h2>Seu Carrinho TI</h2>
+        <button id="btn-fechar-carrinho" class="btn-close">&times;</button>
+      </div>
+
+      <div id="lista-carrinho" class="drawer__body">
+        <!-- Itens do carrinho -->
+      </div>
+
+      <div class="drawer__footer">
+        <div class="resumo-linha">
+          <span>Subtotal</span>
+          <span id="carrinho-subtotal">R$ 0,00</span>
+        </div>
+        <div class="resumo-linha">
+          <span>Frete</span>
+          <span id="carrinho-frete">R$ 0,00</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total</span>
+          <strong id="carrinho-total">R$ 0,00</strong>
+        </div>
+        <button id="btn-finalizar-pedido" class="btn-pastel-primary w-100">Finalizar Compra &rarr;</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal Cadastrar Produto -->
+  <div id="modal-produto" class="modal" hidden>
+    <div class="modal__box">
+      <button id="btn-fechar-modal-prod" class="btn-close modal__close">&times;</button>
+      <h2 class="modal__title">Novo Item de TI</h2>
+      <form id="form-produto">
+        <div class="form-group">
+          <label for="prod-nome">Nome do Equipamento / Peça</label>
+          <input type="text" id="prod-nome" required placeholder="Ex: Switch Gigabit 8 Portas">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prod-preco">Preço (R$)</label>
+            <input type="number" id="prod-preco" step="0.01" min="1" required placeholder="189.90">
+          </div>
+          <div class="form-group">
+            <label for="prod-categoria">Categoria</label>
+            <select id="prod-categoria">
+              <option value="Hardware">Hardware & Componentes</option>
+              <option value="Periféricos">Periféricos & Setup</option>
+              <option value="Redes">Redes & Servidores</option>
+              <option value="Acessórios">Cabos & Adaptadores</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prod-desc">Especificações Técnicas</label>
+          <textarea id="prod-desc" rows="3" required placeholder="Detalhes, compatibilidade, velocidade..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="prod-img">Foto do Produto (Opcional)</label>
+          <input type="file" id="prod-img" accept="image/*">
+        </div>
+        <button type="submit" class="btn-pastel-primary w-100">Adicionar à Vitrine</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div id="modal-checkout" class="modal" hidden>
+    <div class="modal__box">
+      <button id="btn-fechar-checkout" class="btn-close modal__close">&times;</button>
+      <span class="tag-pill">RESUMO DO PEDIDO</span>
+      <h2 class="modal__title" style="margin-top: 8px;">Concluir Pedido</h2>
+      <form id="form-checkout">
+        <div class="form-group">
+          <label for="cliente-nome">Nome do Comprador / Empresa</label>
+          <input type="text" id="cliente-nome" required placeholder="Ex: Heloysa Araujo">
+        </div>
+        <div class="form-group">
+          <label for="cliente-pagamento">Método de Pagamento</label>
+          <select id="cliente-pagamento">
+            <option value="PIX (Aprovação Imediata)">PIX Instantâneo</option>
+            <option value="Cartão de Crédito">Cartão de Crédito (até 10x sem juros)</option>
+            <option value="Boleto Bancário">Boleto Bancário</option>
+          </select>
+        </div>
+        <div id="resumo-checkout-box" class="checkout-summary"></div>
+        <button type="submit" class="btn-pastel-primary w-100">Confirmar Pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>CloudBerry.TI &middot; Loja Especializada em Tecnologia &middot; Container Nginx SSL</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
